@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Investasi dalam Perspektif Fiskal | Akuntansi Perpajakan | IBEI</title>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .header h1 i {
+            color: #e67e22;
+            margin-right: 15px;
+        }
+        .header .kampus {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        .header .dosen {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        .user-info {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+        }
+        .user-info .input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .user-info label {
+            font-weight: 600;
+            color: #1e4a6d;
+        }
+        .user-info input {
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            width: 250px;
+            transition: border 0.3s;
+        }
+        .user-info input:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+        .user-info .btn-start {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .user-info .btn-start:hover {
+            background: #d35400;
+        }
+        .user-info .user-display {
+            font-size: 1rem;
+            color: #1e4a6d;
+            font-weight: 600;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 10px 25px;
+            text-align: center;
+            color: white;
+        }
+        .stat-card .number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e67e22;
+        }
+        .question-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.15);
+            transition: all 0.2s ease;
+        }
+        .question-header {
+            background: linear-gradient(135deg, #1e4a6d, #0c2f4b);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .question-number {
+            font-weight: bold;
+            font-size: 1rem;
+            background: #e67e22;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .question-category {
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .question-body {
+            padding: 18px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #1e2f3d;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .option:hover {
+            background: #e7f0fa;
+        }
+        .option.selected {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+        }
+        .option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #e67e22;
+        }
+        .option label {
+            flex: 1;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .btn-submit {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        .btn-submit:hover {
+            background: #d35400;
+        }
+        .btn-reset {
+            background: #1e4a6d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .btn-reset:hover {
+            background: #0c2f4b;
+        }
+        .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+            display: none;
+        }
+        .result-card.show {
+            display: block;
+        }
+        .result-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 20px;
+            color: #1e4a6d;
+        }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e4a6d, #0c2f4b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .score-circle span {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        .score-details {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 16px;
+        }
+        .score-details p {
+            margin: 8px 0;
+            font-size: 1rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #a7b8cf;
+            font-size: 0.8rem;
+        }
+        .quiz-area {
+            display: block;
+        }
+        .quiz-area.hide {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .question-text {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-chart-line"></i> Quiz: Investasi dalam Perspektif Fiskal</h1>
+        <p>Saham | Obligasi | Surat Berharga Lain | Investasi dalam Aktiva Lain</p>
+        <div class="kampus"><i class="fas fa-university"></i> Institut Bisnis dan Ekonomi Indonesia (IBEI) - Semester Genap 2025/2026</div>
+        <div class="dosen"><i class="fas fa-chalkboard-teacher"></i> Dosen: Napiajo, S.Ak., M.Ak. | Mata Kuliah: Akuntansi Perpajakan</div>
+    </div>
+
+    <div class="user-info" id="user-info">
+        <div class="input-group">
+            <label><i class="fas fa-user"></i> Nama Mahasiswa:</label>
+            <input type="text" id="student-name" placeholder="Masukkan nama lengkap" maxlength="50">
+            <button class="btn-start" id="start-quiz"><i class="fas fa-play"></i> Mulai Quiz</button>
+        </div>
+        <div class="user-display" id="user-display"></div>
+    </div>
+
+    <div class="quiz-area" id="quiz-area">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" id="total-questions">30</div>
+                <div class="label">Total Soal</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="answered-count">0</div>
+                <div class="label">Sudah Dijawab</div>
+            </div>
+        </div>
+
+        <div class="question-grid" id="question-grid"></div>
+
+        <button class="btn-submit" id="submit-quiz"><i class="fas fa-check-circle"></i> Kumpulkan Jawaban & Lihat Nilai</button>
+        <button class="btn-reset" id="reset-quiz"><i class="fas fa-sync-alt"></i> Reset Semua Jawaban</button>
+    </div>
+
+    <div class="result-card" id="result-card">
+        <h3><i class="fas fa-chart-line"></i> Hasil Quiz</h3>
+        <div class="score-circle">
+            <span id="score-percent">0%</span>
+        </div>
+        <div class="score-details" id="score-details"></div>
+        <button class="btn-reset" id="new-quiz"><i class="fas fa-redo-alt"></i> Kerjakan Quiz Baru</button>
+    </div>
+
+    <div class="footer">
+        <i class="fas fa-gavel"></i> Berdasarkan UU PPh, UU HPP, PMK-18/2021, PMK-34/2017, PP 34/2016, PP 41/2022<br>
+        Institut Bisnis dan Ekonomi Indonesia (IBEI) - Fakultas Ekonomi & Bisnis
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // SAHAM (Soal 1-8)
+        { text: "PT. A menerima dividen Rp200jt dari PT. B (penyertaan 30%). Dividen tersebut diinvestasikan kembali di Indonesia sesuai PMK-18/2021. Bagaimana perlakuan pajaknya?", correct: "bukan_objek", explanation: "Dividen yang diinvestasikan kembali di Indonesia sesuai ketentuan PMK-18/2021 merupakan Bukan Objek Pajak." },
+        { text: "PT. C menjual saham PT. D di bursa efek dengan keuntungan Rp100jt. Berapa PPh final yang terutang?", correct: "pajak_final_01", explanation: "Capital gain saham di bursa dikenakan PPh final 0,1% x nilai jual (bukan dari keuntungan)." },
+        { text: "PT. E menjual saham PT. F (tidak terdaftar di bursa) dengan keuntungan Rp80jt. Bagaimana perlakuan pajaknya?", correct: "pajak_tidak_final", explanation: "Capital gain saham non bursa merupakan objek PPh tidak final dan dilaporkan dalam SPT Tahunan." },
+        { text: "PT. G mengalami kerugian Rp50jt dari penjualan saham di bursa. Apakah kerugian tersebut dapat dikurangkan dari penghasilan?", correct: "tidak_bisa", explanation: "Kerugian penjualan saham di bursa TIDAK dapat dikurangkan dari penghasilan (koreksi positif)." },
+        { text: "PT. H memiliki saham PT. I dengan nilai buku Rp1.000 per lembar. Saham tersebut tidak diperdagangkan di bursa. Nilai yang digunakan untuk tujuan pajak adalah?", correct: "nilai_buku", explanation: "Untuk saham yang tidak diperdagangkan di bursa, nilai yang digunakan adalah nilai buku." },
+        { text: "Investor menerima dividen Rp100jt dan tidak menginvestasikannya. Berapa PPh final untuk WP Orang Pribadi?", correct: "final_10", explanation: "Dividen yang tidak diinvestasikan dikenakan PPh final 10% untuk WP Orang Pribadi." },
+        { text: "PT. J menjual saham pendiri (founder's stock) di bursa. Tarif PPh final yang dikenakan adalah?", correct: "tarif_khusus", explanation: "Saham pendiri dikenakan tarif khusus (0,1% + 0,5% untuk nilai IPO)." },
+        { text: "Investor memiliki 1000 saham @10.000. Perusahaan melakukan stock split 1:2. Harga perolehan per lembar setelah stock split menjadi?", correct: "5000", explanation: "Stock split 1:2 menggandakan jumlah lembar, harga perolehan per lembar menjadi setengahnya = Rp5.000." },
+        
+        // OBLIGASI (Soal 9-16)
+        { text: "PT. K menerima bunga obligasi Rp80jt. Berapa PPh final yang dipotong oleh emiten?", correct: "bunga_10", explanation: "Bunga obligasi dikenakan PPh final 10% = Rp8.000.000." },
+        { text: "PT. L membeli obligasi nominal Rp1M dengan harga Rp950jt (diskonto Rp50jt). Diskonto obligasi secara fiskal diakui pada saat?", correct: "jatuh_tempo", explanation: "Secara fiskal, diskonto obligasi diakui seluruhnya pada saat obligasi dijual atau jatuh tempo." },
+        { text: "PT. M membeli obligasi dengan diskonto Rp40jt (umur 4 tahun). Amortisasi diskonto komersial Rp10jt/tahun. Koreksi fiskal tahun ke-2 adalah?", correct: "koreksi_positif_10jt", explanation: "Koreksi positif Rp10jt karena amortisasi diskonto komersial tidak diakui fiskal." },
+        { text: "PT. N menjual obligasi setelah dimiliki 3 tahun dengan keuntungan Rp100jt. Tarif PPh final yang dikenakan?", correct: "tarif_5", explanation: "Jangka waktu 3 tahun (1-5 tahun) dikenakan tarif 5%." },
+        { text: "PT. O menjual obligasi setelah dimiliki 8 bulan dengan keuntungan Rp60jt. Tarif PPh final yang dikenakan?", correct: "tarif_10", explanation: "Jangka waktu ≤ 1 tahun dikenakan tarif 10%." },
+        { text: "PT. P menjual obligasi setelah dimiliki 6 tahun dengan keuntungan Rp80jt. Tarif PPh final yang dikenakan?", correct: "tarif_0", explanation: "Jangka waktu > 5 tahun dikenakan tarif 0%." },
+        { text: "Kerugian penjualan obligasi secara fiskal diperlakukan sebagai?", correct: "tidak_dikurangkan", explanation: "Kerugian penjualan obligasi tidak dapat dikurangkan dari penghasilan (koreksi positif)." },
+        { text: "Imbalan Sukuk (obligasi syariah) dikenakan PPh final sebesar?", correct: "sukuk_10", explanation: "Imbalan sukuk dikenakan PPh final 10% sama seperti bunga obligasi konvensional." },
+        
+        // SURAT BERHARGA LAIN (Soal 17-23)
+        { text: "Investor menjual unit penyertaan reksadana terbuka dengan keuntungan Rp50jt. Perlakuan pajaknya adalah?", correct: "reksadana_bukan_objek", explanation: "Capital gain reksadana terbuka merupakan Bukan Objek Pajak." },
+        { text: "Reksadana tertutup diperlakukan seperti apa dalam perpajakan?", correct: "reksadana_tertutup_perusahaan", explanation: "Reksadana tertutup diperlakukan seperti perusahaan (PPh Badan)." },
+        { text: "Investor menjual waran di bursa dengan keuntungan Rp30jt. Berapa PPh final terutang?", correct: "waran_01", explanation: "Keuntungan penjualan waran dikenakan PPh final 0,1% x nilai jual." },
+        { text: "Investor memiliki 1000 right issue (HMETD) dan menjual dengan harga Rp8.000/right. PPh final yang terutang?", correct: "right_01", explanation: "PPh final = 0,1% x (1000 x 8.000) = Rp8.000." },
+        { text: "Jika waran dieksekusi menjadi saham dengan harga waran Rp5.000 dan harga eksekusi Rp15.000, harga perolehan saham adalah?", correct: "harga_perolehan_saham", explanation: "Harga perolehan saham = harga waran + harga eksekusi = Rp20.000." },
+        { text: "Investor menjual unit ETF di bursa dengan keuntungan Rp200jt. PPh final terutang?", correct: "etf_01", explanation: "Capital gain ETF dikenakan PPh final 0,1% x nilai jual." },
+        { text: "Dividen yang diterima dari reksadana terbuka diperlakukan sebagai?", correct: "reksadana_dividen_bukan_objek", explanation: "Dividen yang diterima investor dari reksadana terbuka bukan objek pajak." },
+        
+        // INVESTASI AKTIVA LAIN (Soal 24-30)
+        { text: "PT. Q menjual tanah dengan harga Rp3M. Berapa PPh final pengalihan hak atas tanah/bangunan?", correct: "tanah_25", explanation: "PPh final = 2,5% x nilai bruto = 2,5% x Rp3M = Rp75.000.000." },
+        { text: "Tuan R (non PKP) menjual emas batangan Rp250jt. PPh 22 yang dipungut?", correct: "emas_045", explanation: "PPh 22 untuk non PKP = 0,45% x Rp250jt = Rp1.125.000." },
+        { text: "Penghasilan sewa tanah/bangunan dikenakan PPh final sebesar?", correct: "sewa_10", explanation: "PPh final sewa tanah/bangunan = 10% dari bruto nilai sewa." },
+        { text: "Tuan S menjual lukisan koleksi pribadi dengan keuntungan Rp120jt. Perlakuan pajaknya?", correct: "seni_tidak_final", explanation: "Keuntungan penjualan karya seni (bukan lelang) adalah objek PPh tidak final." },
+        { text: "Kendaraan yang digunakan untuk operasional perusahaan dapat?", correct: "kendaraan_disusutkan", explanation: "Kendaraan untuk operasional perusahaan dapat disusutkan." },
+        { text: "Jika tanah dijual dan hasilnya diinvestasikan kembali (reinvestasi), PPh final pengalihan menjadi?", correct: "reinvestasi_0", explanation: "Reinvestasi dapat membuat PPh final menjadi 0%." },
+        { text: "Warisan berupa saham yang diterima ahli waris, nilai perolehan bagi ahli waris adalah?", correct: "warisan_nilai_buku", explanation: "Nilai perolehan = nilai buku fiskal dari pewaris." }
+    ];
+
+    // Mapping jawaban ke opsi
+    const answerOptions = {
+        // Saham
+        bukan_objek: { text: "Bukan Objek Pajak", group: "saham" },
+        pajak_final_01: { text: "PPh final 0,1% dari nilai jual", group: "saham" },
+        pajak_tidak_final: { text: "Objek PPh tidak final (masuk SPT)", group: "saham" },
+        tidak_bisa: { text: "Tidak dapat dikurangkan (koreksi positif)", group: "saham" },
+        nilai_buku: { text: "Nilai Buku", group: "saham" },
+        final_10: { text: "PPh final 10%", group: "saham" },
+        tarif_khusus: { text: "Tarif khusus (0,1% + 0,5% untuk nilai IPO)", group: "saham" },
+        "5000": { text: "Rp5.000 per lembar", group: "saham" },
+        // Obligasi
+        bunga_10: { text: "PPh final 10% = Rp8.000.000", group: "obligasi" },
+        jatuh_tempo: { text: "Saat obligasi dijual atau jatuh tempo", group: "obligasi" },
+        koreksi_positif_10jt: { text: "Koreksi positif Rp10.000.000", group: "obligasi" },
+        tarif_5: { text: "5%", group: "obligasi" },
+        tarif_10: { text: "10%", group: "obligasi" },
+        tarif_0: { text: "0%", group: "obligasi" },
+        tidak_dikurangkan: { text: "Tidak dapat dikurangkan (koreksi positif)", group: "obligasi" },
+        sukuk_10: { text: "10%", group: "obligasi" },
+        // Surat Berharga Lain
+        reksadana_bukan_objek: { text: "Bukan Objek Pajak", group: "surat_berharga" },
+        reksadana_tertutup_perusahaan: { text: "Seperti perusahaan (PPh Badan)", group: "surat_berharga" },
+        waran_01: { text: "PPh final 0,1% dari nilai jual", group: "surat_berharga" },
+        right_01: { text: "PPh final 0,1% x (1000 x 8.000) = Rp8.000", group: "surat_berharga" },
+        harga_perolehan_saham: { text: "Rp20.000 (harga waran + harga eksekusi)", group: "surat_berharga" },
+        etf_01: { text: "PPh final 0,1% dari nilai jual", group: "surat_berharga" },
+        reksadana_dividen_bukan_objek: { text: "Bukan Objek Pajak", group: "surat_berharga" },
+        // Aktiva Lain
+        tanah_25: { text: "2,5% x Rp3M = Rp75.000.000", group: "aktiva_lain" },
+        emas_045: { text: "0,45% x Rp250jt = Rp1.125.000", group: "aktiva_lain" },
+        sewa_10: { text: "10% dari bruto nilai sewa", group: "aktiva_lain" },
+        seni_tidak_final: { text: "Objek PPh tidak final (masuk SPT)", group: "aktiva_lain" },
+        kendaraan_disusutkan: { text: "Disusutkan", group: "aktiva_lain" },
+        reinvestasi_0: { text: "0%", group: "aktiva_lain" },
+        warisan_nilai_buku: { text: "Nilai buku fiskal pewaris", group: "aktiva_lain" }
+    };
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let quizStarted = false;
+    let studentName = "";
+
+    function renderQuestions() {
+        const grid = document.getElementById('question-grid');
+        grid.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const correctKey = q.correct;
+            const option = answerOptions[correctKey];
+            const optionsList = getOptionsForQuestion(q.correct);
+            
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">${idx + 1}</div>
+                    <div class="question-category"><i class="fas fa-tag"></i> ${getCategoryLabel(option.group)}</div>
+                </div>
+                <div class="question-body">
+                    <div class="question-text">${q.text}</div>
+                    <div class="options" id="options-${idx}">
+                        ${optionsList.map((opt, optIdx) => `
+                            <div class="option" data-q="${idx}" data-opt="${opt.key}">
+                                <input type="radio" name="q${idx}" id="q${idx}_${optIdx}" value="${opt.key}" ${userAnswers[idx] === opt.key ? 'checked' : ''} ${!quizStarted ? 'disabled' : ''}>
+                                <label for="q${idx}_${optIdx}">${opt.text}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        if (quizStarted) {
+            document.querySelectorAll('.option input').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const qIdx = parseInt(e.target.name.substring(1));
+                    userAnswers[qIdx] = e.target.value;
+                    updateStats();
+                });
+            });
+        }
+    }
+
+    function getOptionsForQuestion(correctKey) {
+        // Untuk setiap soal, buat 4 opsi (1 benar + 3 distractor)
+        const allKeys = Object.keys(answerOptions);
+        const correctOption = { key: correctKey, text: answerOptions[correctKey].text };
+        
+        // Ambil 3 distractor acak (bukan key yang sama)
+        let distractors = allKeys.filter(k => k !== correctKey).sort(() => 0.5 - Math.random()).slice(0, 3);
+        let options = [correctOption, ...distractors.map(k => ({ key: k, text: answerOptions[k].text }))];
+        // Acak urutan opsi
+        return options.sort(() => 0.5 - Math.random());
+    }
+
+    function getCategoryLabel(group) {
+        const labels = {
+            saham: "Saham",
+            obligasi: "Obligasi",
+            surat_berharga: "Surat Berharga Lain",
+            aktiva_lain: "Investasi Aktiva Lain"
+        };
+        return labels[group] || "Investasi";
+    }
+
+    function updateStats() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        document.getElementById('answered-count').innerText = answered;
+    }
+
+    function calculateScore() {
+        let correct = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userAnswers[i] === questions[i].correct) {
+                correct++;
+            }
+        }
+        return { correct, total: questions.length, percent: Math.round((correct / questions.length) * 100) };
+    }
+
+    function showResult() {
+        const score = calculateScore();
+        const percent = score.percent;
+        const correct = score.correct;
+        const total = score.total;
+        
+        let grade = '';
+        let message = '';
+        if (percent >= 90) {
+            grade = 'A';
+            message = '🎉 Sangat Memuaskan! Anda menguasai materi investasi dengan sangat baik.';
+        } else if (percent >= 80) {
+            grade = 'B';
+            message = '👍 Baik! Pertahankan dan tingkatkan lagi pemahaman Anda.';
+        } else if (percent >= 70) {
+            grade = 'C';
+            message = '📚 Cukup! Perbanyak latihan soal tentang saham, obligasi, dan investasi.';
+        } else if (percent >= 60) {
+            grade = 'D';
+            message = '📖 Perlu Belajar Lagi! Pelajari kembali perlakuan fiskal atas investasi.';
+        } else {
+            grade = 'E';
+            message = '⚠️ Mohon belajar lebih giat. Baca ulang materi saham, obligasi, reksadana, dan properti.';
+        }
+        
+        document.getElementById('score-percent').innerHTML = `${percent}%`;
+        document.getElementById('score-details').innerHTML = `
+            <p><strong><i class="fas fa-user-graduate"></i> Nama:</strong> ${studentName}</p>
+            <p><strong><i class="fas fa-check-circle"></i> Jawaban Benar:</strong> ${correct} dari ${total} soal</p>
+            <p><strong><i class="fas fa-chart-line"></i> Nilai:</strong> ${percent} / 100</p>
+            <p><strong><i class="fas fa-star"></i> Grade:</strong> ${grade}</p>
+            <p><strong><i class="fas fa-comment-dots"></i> Keterangan:</strong> ${message}</p>
+            <hr>
+            <p style="font-size:0.85rem; color:#666;"><i class="fas fa-info-circle"></i> Materi: Saham (dividen, capital gain) | Obligasi (bunga, diskonto) | Reksadana, Waran, Right | Properti, Emas, Karya Seni</p>
+        `;
+        
+        document.getElementById('quiz-area').classList.add('hide');
+        document.getElementById('result-card').classList.add('show');
+    }
+
+    function resetQuiz() {
+        userAnswers = new Array(questions.length).fill(null);
+        quizStarted = false;
+        studentName = "";
+        document.getElementById('student-name').value = "";
+        document.getElementById('user-display').innerHTML = "";
+        document.getElementById('quiz-area').classList.add('hide');
+        document.getElementById('result-card').classList.remove('show');
+        document.getElementById('user-info').style.display = "flex";
+        updateStats();
+    }
+
+    function startQuiz() {
+        const nameInput = document.getElementById('student-name');
+        const name = nameInput.value.trim();
+        if (name === "") {
+            alert("Silakan masukkan nama Anda terlebih dahulu!");
+            return;
+        }
+        studentName = name;
+        quizStarted = true;
+        document.getElementById('user-display').innerHTML = `<i class="fas fa-user-check"></i> Peserta: ${studentName}`;
+        document.getElementById('user-info').style.display = "none";
+        document.getElementById('quiz-area').classList.remove('hide');
+        renderQuestions();
+        updateStats();
+    }
+
+    // Event Listeners
+    document.getElementById('start-quiz').addEventListener('click', startQuiz);
+    document.getElementById('submit-quiz').addEventListener('click', () => {
+        const answered = userAnswers.filter(a => a !== null).length;
+        if (answered < questions.length) {
+            if (confirm(`Anda baru menjawab ${answered} dari ${questions.length} soal. Apakah yakin ingin mengumpulkan? Soal yang belum dijawab akan dianggap salah.`)) {
+                showResult();
+            }
+        } else {
+            showResult();
+        }
+    });
+    document.getElementById('reset-quiz').addEventListener('click', () => {
+        if (confirm("Reset semua jawaban? Semua pilihan akan dihapus.")) {
+            userAnswers = new Array(questions.length).fill(null);
+            renderQuestions();
+            updateStats();
+        }
+    });
+    document.getElementById('new-quiz').addEventListener('click', () => {
+        resetQuiz();
+        document.getElementById('user-info').style.display = "flex";
+    });
+
+    // Initial render (disabled state)
+    renderQuestions();
+    document.getElementById('quiz-area').classList.add('hide');
+</script>
+</body>
+</html>
